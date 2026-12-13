@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTHEBANYANE MAKOAE — Portfolio (Flash)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF3;
+    --paper-2:#F2F0E4;
+    --ink:#100F0C;
+    --ink-dim:#68655a;
+    --lime:#DBFF3C;
+    --coral:#FF4D6D;
+    --line: rgba(16,15,12,0.14);
+    --line-strong: rgba(16,15,12,0.32);
+    --ff-display:'Fraunces', serif;
+    --ff-body:'Inter', sans-serif;
+    --ff-mono:'Space Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--ff-body);
+    overflow-x:hidden;
+    width:100%;
+    max-width:100vw;
+    -webkit-font-smoothing:antialiased;
+  }
+  img, svg, video, canvas{ max-width:100%; display:block; }
+  section, header, footer, .hero, .measurements, .marquee-strip{ max-width:100vw; }
+
+  ::selection{ background:var(--ink); color:var(--lime); }
+  a{ color:inherit; text-decoration:none; }
+
+  .mono{
+    font-family:var(--ff-mono);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-size:11px;
+  }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:200;
+    opacity:0.035; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px clamp(20px,4vw,56px);
+    background:linear-gradient(to bottom, rgba(251,250,243,0.92), transparent);
+    opacity:0; transform:translateY(-12px);
+    animation:dropIn 0.8s 1.6s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .wordmark{ font-family:var(--ff-display); font-size:18px; font-weight:600; letter-spacing:0.01em; }
+  nav{ display:flex; gap:28px; }
+  nav a{ position:relative; color:var(--ink-dim); transition:color .3s; }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:-4px; width:0; height:2px;
+    background:var(--coral); transition:width .35s cubic-bezier(.16,1,.3,1);
+  }
+  nav a:hover{ color:var(--ink); }
+  nav a:hover::after{ width:100%; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:grid; grid-template-columns:1.1fr 0.9fr;
+    align-items:stretch;
+    position:relative;
+    border-bottom:2px solid var(--ink);
+  }
+  .hero-text{
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 clamp(24px,5vw,64px);
+    gap:22px;
+    position:relative; z-index:3;
+  }
+  .eyebrow{
+    color:var(--ink); display:flex; align-items:center; gap:10px; overflow:hidden;
+  }
+  .eyebrow span{ display:inline-block; opacity:0; transform:translateY(100%); animation:riseUp .7s 1.9s cubic-bezier(.16,1,.3,1) forwards; }
+  .eyebrow .dot{ width:8px; height:8px; border-radius:50%; background:var(--coral); animation:pulse 2s ease-in-out 2.6s infinite; }
+
+  /* flash duotone headline: solid ink type with lime + coral ghost offsets */
+  .name{
+    font-family:var(--ff-display);
+    font-weight:600;
+    line-height:0.86;
+    font-size:clamp(56px, 9vw, 128px);
+    letter-spacing:-0.01em;
+    position:relative;
+    color:var(--ink);
+  }
+  .name .line{ overflow:hidden; position:relative; }
+  .name .line span{
+    display:inline-block;
+    transform:translateY(110%);
+    animation:riseUp 0.9s cubic-bezier(.16,1,.3,1) forwards;
+    position:relative;
+  }
+  .name .line span::before, .name .line span::after{
+    content:attr(data-text); position:absolute; left:0; top:0; z-index:-1;
+    opacity:0.85;
+  }
+  .name .line span::before{ color:var(--lime); transform:translate(6px,6px); }
+  .name .line span::after{ color:var(--coral); transform:translate(-5px,-4px); opacity:0.55; }
+  .name .line:nth-child(1) span{ animation-delay:1.0s; }
+  .name .line:nth-child(2) span{ animation-delay:1.15s; }
+
+  .tagline{
+    max-width:420px; color:var(--ink-dim); font-size:15px; line-height:1.6;
+    opacity:0; animation:fadeUp .8s 1.9s cubic-bezier(.16,1,.3,1) forwards;
+  }
+
+  .hero-cta{
+    display:flex; gap:16px; align-items:center;
+    opacity:0; animation:fadeUp .8s 2.05s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .btn{
+    font-family:var(--ff-mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    padding:14px 26px; border:1.5px solid var(--ink); position:relative; overflow:hidden;
+    transition:color .3s; color:var(--ink);
+  }
+  .btn::before{
+    content:''; position:absolute; inset:0; background:var(--ink); transform:translateX(-101%);
+    transition:transform .4s cubic-bezier(.16,1,.3,1); z-index:-1;
+  }
+  .btn:hover{ color:var(--lime); }
+  .btn:hover::before{ transform:translateX(0); }
+  .btn.ghost{ border-color:var(--line-strong); color:var(--ink-dim); }
+  .btn.ghost:hover{ color:var(--paper); }
+
+  /* ---------- 3D decorative object (Three.js canvas) ---------- */
+  #hero-3d{
+    position:absolute; top:14%; left:6%; width:min(260px, 30vw); aspect-ratio:1/1;
+    z-index:2; pointer-events:none;
+    opacity:0; animation:fadeIn 1.2s 2.2s ease forwards;
+  }
+
+  /* ---------- portrait frame (image placeholder) with 3D tilt ---------- */
+  .portrait-wrap{
+    position:relative; padding:88px 56px 56px clamp(16px,3vw,40px);
+    display:flex; flex-direction:column; justify-content:center;
+    opacity:0; animation:fadeIn 1s 1.3s ease forwards;
+    perspective:1200px;
+  }
+  .frame{
+    position:relative; width:100%; aspect-ratio:4/5;
+    border:2px solid var(--ink);
+    transform-style:preserve-3d;
+    transition:transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s;
+    will-change:transform;
+    box-shadow:14px 14px 0 var(--lime), 14px 14px 0 1.5px var(--ink);
+  }
+  .frame .corner{
+    position:absolute; width:22px; height:22px; z-index:3;
+    stroke:var(--coral); stroke-width:2; fill:none;
+  }
+  .frame .corner.tl{ top:-2px; left:-2px; }
+  .frame .corner.tr{ top:-2px; right:-2px; transform:scaleX(-1); }
+  .frame .corner.bl{ bottom:-2px; left:-2px; transform:scaleY(-1); }
+  .frame .corner.br{ bottom:-2px; right:-2px; transform:scale(-1,-1); }
+  .corner path{
+    stroke-dasharray:40; stroke-dashoffset:40;
+    animation:draw 0.8s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .corner.tl path{ animation-delay:1.7s; }
+  .corner.tr path{ animation-delay:1.8s; }
+  .corner.bl path{ animation-delay:1.9s; }
+  .corner.br path{ animation-delay:2.0s; }
+
+  /* ============================================================
+     IMAGE SLOT — drop the model's photo in here.
+     Replace the <div class="portrait"> background, or swap it for
+     an <img src="your-photo.jpg" alt="Iris Vance"> filling .frame.
+     Recommended: 4:5 portrait crop, 1600px+ on the short edge.
+     ============================================================ */
+  .portrait{
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(135deg, rgba(16,15,12,0.05) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, #efeee2, #dedac6);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .placeholder-inner{
+    text-align:center; color:var(--ink-dim);
+    opacity:0; animation:fadeIn 1s 2.3s ease forwards;
+    position:relative; width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .placeholder-inner svg.portrait-icon{ width:34px; height:34px; margin-bottom:14px; opacity:0.7; position:relative; z-index:1; }
+  .placeholder-inner .l1{ font-family:var(--ff-mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; position:relative; z-index:1; }
+  .placeholder-inner .l2{ font-family:var(--ff-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(104,101,90,0.7); margin-top:6px; position:relative; z-index:1; }
+
+  /* Actual portrait photo: always fills the frame responsively,
+     regardless of the intrinsic width/height attributes on the <img>. */
+  .portrait-image{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    max-width:100%;
+    object-fit:cover;
+    object-position:center top;
+    z-index:2;
+  }
+
+  .frame-caption{
+    display:flex; justify-content:space-between; margin-top:18px;
+    color:var(--ink-dim); opacity:0; animation:fadeIn 1s 2.1s ease forwards;
+  }
+  .frame-num{ font-family:var(--ff-mono); font-size:11px; letter-spacing:0.1em; }
+  .frame-num b{ color:var(--ink); }
+
+  /* ---------- marquee ---------- */
+  .marquee-strip{
+    background:var(--ink); overflow:hidden; white-space:nowrap;
+    padding:11px 0; border-bottom:2px solid var(--ink);
+  }
+  .marquee-track{ display:inline-flex; animation:scroll 22s linear infinite; }
+  .marquee-track span{
+    font-family:var(--ff-mono); font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--lime); padding:0 22px; display:inline-flex; align-items:center; gap:22px;
+  }
+  .marquee-track span::after{ content:'—'; color:var(--coral); opacity:0.8; }
+
+  /* ---------- measurements (3D flip reveal) ---------- */
+  .measurements{
+    display:grid; grid-template-columns:repeat(7,1fr);
+    border-bottom:2px solid var(--ink);
+    perspective:900px;
+  }
+  .measurements .cell{
+    padding:34px 18px; border-right:1.5px solid var(--line);
+    text-align:center;
+    opacity:0; transform:rotateX(-70deg) translateY(20px);
+    transform-origin:center bottom;
+    transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .measurements .cell.in{ opacity:1; transform:rotateX(0) translateY(0); }
+  .measurements .cell:last-child{ border-right:none; }
+  .measurements .cell .val{
+    font-family:var(--ff-display); font-size:clamp(22px,2.6vw,34px); font-weight:600;
+  }
+  .measurements .cell .lab{ margin-top:8px; color:var(--ink-dim); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:120px clamp(20px,5vw,64px); position:relative; }
+
+  .reveal{ opacity:0; transform:translateY(36px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- about ---------- */
+  .about{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start; }
+  .about .quote{
+    font-family:var(--ff-display); font-style:italic; font-weight:400;
+    font-size:clamp(24px,2.6vw,36px); line-height:1.35; color:var(--ink);
+  }
+  .about .quote .mark{ color:var(--coral); }
+  .about-body p{ color:var(--ink-dim); line-height:1.85; font-size:15.5px; margin-bottom:18px; }
+  .about-body p strong{ color:var(--ink); font-weight:600; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:80px clamp(20px,5vw,64px) 40px; display:flex; flex-direction:column; gap:60px; }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:32px;
+    border-bottom:2px solid var(--ink); padding-bottom:48px;
+  }
+  .footer-top h2{
+    font-family:var(--ff-display); font-weight:600; font-size:clamp(34px,5vw,64px);
+    max-width:640px; line-height:1.05;
+  }
+  .footer-cols{ display:flex; gap:80px; flex-wrap:wrap; }
+  .footer-col .mono{ color:var(--ink-dim); margin-bottom:14px; display:block; }
+  .footer-col a, .footer-col p{ display:block; color:var(--ink); font-size:14px; margin-bottom:8px; line-height:1.6; }
+  .footer-col a{ position:relative; width:fit-content; }
+  .footer-col a::after{
+    content:''; position:absolute; left:0; bottom:-1px; width:0; height:2px; background:var(--coral);
+    transition:width .3s cubic-bezier(.16,1,.3,1);
+  }
+  .footer-col a:hover::after{ width:100%; }
+  .footer-bottom{ display:flex; justify-content:space-between; color:var(--ink-dim); flex-wrap:wrap; gap:12px; }
+
+  /* ---------- keyframes ---------- */
+  @keyframes riseUp{ to{ transform:translateY(0); opacity:1; } }
+  @keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn{ to{ opacity:1; } }
+  @keyframes dropIn{ to{ opacity:1; transform:translateY(0); } }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.25; } }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- large / ultra-wide screens ---------- */
+  @media (min-width:1700px){
+    .hero, .about, .footer-top, .footer-cols, .footer-bottom, .measurements{
+      max-width:1800px; margin-left:auto; margin-right:auto;
+    }
+  }
+
+  /* ---------- tablets / small laptops ---------- */
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr; }
+    .hero-text{ padding-top:150px; padding-bottom:40px; }
+    .portrait-wrap{ padding:0 24px 64px; }
+    .about{ grid-template-columns:1fr; }
+    .measurements{ grid-template-columns:repeat(3,1fr); }
+    .measurements .cell:nth-child(3n){ border-right:none; }
+    #hero-3d{ display:none; }
+    nav{ display:none; }
+    .footer-cols{ gap:40px; }
+  }
+
+  /* ---------- large phones / small tablets ---------- */
+  @media (max-width:600px){
+    header{ padding:16px 20px; }
+    .wordmark{ font-size:15px; }
+    .hero-text{ padding-top:130px; padding-bottom:32px; gap:16px; }
+    .tagline{ max-width:100%; font-size:14px; }
+    .portrait-wrap{ padding:0 16px 48px; }
+    .frame{ box-shadow:8px 8px 0 var(--lime), 8px 8px 0 1.5px var(--ink); }
+    section{ padding:72px 20px; }
+    .measurements{ grid-template-columns:repeat(2,1fr); }
+    .measurements .cell:nth-child(3n){ border-right:1.5px solid var(--line); }
+    .measurements .cell:nth-child(2n){ border-right:none; }
+    .measurements .cell{ padding:24px 12px; }
+    .about{ gap:32px; }
+    .footer-top{ align-items:flex-start; padding-bottom:32px; }
+    .footer-top h2{ font-size:clamp(28px,8vw,40px); }
+    .footer-cols{ gap:32px; }
+    .footer-bottom{ flex-direction:column; gap:8px; }
+    .btn{ padding:12px 20px; font-size:10px; }
+    .marquee-track span{ font-size:11px; padding:0 16px; gap:16px; }
+  }
+
+  /* ---------- small phones ---------- */
+  @media (max-width:400px){
+    .name{ font-size:clamp(40px, 12vw, 56px); }
+    .hero-text{ padding-top:120px; }
+    .measurements{ grid-template-columns:repeat(2,1fr); }
+    .measurements .val{ font-size:20px; }
+    section{ padding:56px 16px; }
+    .footer-top h2{ font-size:clamp(24px,9vw,34px); }
+  }
+
+  /* ---------- short / landscape viewports ---------- */
+  @media (max-height:480px) and (orientation:landscape){
+    .hero{ min-height:auto; padding-top:90px; padding-bottom:24px; }
+    .hero-text{ padding-top:24px; padding-bottom:24px; gap:12px; }
+    #hero-3d{ display:none; }
+    .portrait-wrap{ padding:24px 24px 24px clamp(16px,3vw,40px); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal, .measurements .cell{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="wordmark">MOTHEBANYANE MAKOAE</div>
+  <nav class="mono">
+    <a href="#about">About</a>
+    <a href="#contact">Book</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding:0;">
+  <div class="hero-text">
+    <div class="eyebrow mono"><span class="dot"></span><span>Portfolio — Vol. 04</span></div>
+    <h1 class="name">
+      <span class="line"><span data-text="MOTHEBANYANE">MOTHEBANYANE</span></span>
+      <span class="line"><span data-text="MAKOAE">MAKOAE</span></span>
+    </h1>
+    <p class="tagline">Editorial and runway model based in Maseru Lesotho, gained my first experience in the fashion industry by working with local designers and photographers in <b>limkokwing University of creative technology.</b></p>
+    <div class="hero-cta">
+      <a href="#about" class="btn ghost">About ↓</a>
+    </div>
+  </div>
+
+  <div id="hero-3d"></div>
+
+  <div class="portrait-wrap">
+    <div class="frame" id="tiltFrame">
+      <svg class="corner tl" viewBox="0 0 22 22"><path d="M22 1 H1 V22"/></svg>
+      <svg class="corner tr" viewBox="0 0 22 22"><path d="M22 1 H1 V22"/></svg>
+      <svg class="corner bl" viewBox="0 0 22 22"><path d="M22 1 H1 V22"/></svg>
+      <svg class="corner br" viewBox="0 0 22 22"><path d="M22 1 H1 V22"/></svg>
+
+      <!-- PORTRAIT IMAGE GOES HERE. Swap this div's background,
+           or replace it with <img src="..." alt="Iris Vance"> filling the .frame. -->
+      <div class="portrait">
+  <div class="placeholder-inner">
+    <img src="WhatsApp Image 2026-07-06 at 07.26.12.jpeg" alt="my portrait" width="1200" height="1600" class="portrait-image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" class="portrait-icon">
+      <rect x="3" y="3" width="18" height="18" rx="1"/>
+      <circle cx="9" cy="9" r="2"/>
+      <path d="M21 15l-5-5-9 9"/>
+    </svg>
+    <div class="l1">My Portrait</div>
+    <div class="l2">3 : 4 &nbsp;·&nbsp; 1200 x 1600px</div>
+  </div>
+</div>
+</div>
+    <div class="frame-caption">
+      <span class="frame-num">Frame <b>001</b>/024</span>
+      <span class="frame-num">Lesotho · Flash / Daylight</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>In pursuit of experience </span><span>Lesotho</span><span>I love fashion</span><span>CONTACT +266 59907919</span><span>Available for bookings</span><span>Lesotho</span><span>South Africa</span><span>Music</span>
+    <span>In pursuit of experience</span><span>Lesotho</span><span>I love fashion</span><span>CONTACT +266 59907919</span><span>Available for bookings</span><span>Lesotho</span><span>South Africa</span><span>Music</span>
+  </div>
+</div>
+
+<!-- ================= MEASUREMENTS ================= -->
+<div class="measurements">
+  <div class="cell"><div class="val">5'7"</div><div class="lab mono">Height</div></div>
+  <div class="cell"><div class="val">36"</div><div class="lab mono">Bust</div></div>
+  <div class="cell"><div class="val">32"</div><div class="lab mono">Waist</div></div>
+  <div class="cell"><div class="val">21"</div><div class="lab mono">Hips</div></div>
+  <div class="cell"><div class="val">7</div><div class="lab mono">Shoe (UK)</div></div>
+  <div class="cell"><div class="val">black (4c)</div><div class="lab mono">Hair</div></div>
+  <div class="cell"><div class="val">black</div><div class="lab mono">Eyes</div></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="about">
+    <div class="quote reveal"><span class="mark">“</span>Stillness reads louder than a pose ever will.<span class="mark">”</span></div>
+    <div class="about-body reveal">
+      <p><strong>Mothebanyane Makoae</strong> A rising presence on the Lesotho fashion circuit, I have honed my craft on two of the most culturally significant runways in the region. Debuting at the prestigious Makoanyane Square Fashion Show allowed me to master the precision and energy of high-stakes haute couture. I further expanded my versatility at the Threads of Heritage Fashion Show, where I developed a deeper connection to the narrative and craftsmanship behind every garment. I am currently seeking new opportunities to bring my dynamic stride and adaptive look to a wider global stage.</p>
+      <p>Currently open for editorial, runway.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER / CONTACT ================= -->
+<footer id="contact">
+  <div class="footer-top reveal">
+    <h2>Let's work<br>together.</h2>
+    <a href="mailto:booking@mothebanyanemakoae.com" class="btn">booking@mothebanyanemakoae.com</a>
+  </div>
+  <div class="footer-cols reveal">
+    <div class="footer-col">
+      <span class="mono">Agency</span>
+      <p>NO AGENCY <b>YET</b></p>
+    </div>
+    <div class="footer-col">
+      <span class="mono">Contact</span>
+      <a href="mailto:booking@mothebanyanemakoae.com">booking@mothebanyanemakoae.com</a>
+      <button><a href="tel:+266 59907919">CLICK TO CALL/WHATSAPP</a></button>
+    </div>
+    <div class="footer-col">
+      <span class="mono">WEB DESIGNER</span>
+      <p>TSEPO JOSEPH MONAHENG</p>
+      <a href="mailto:tsepomonaheng0@gmail.com">tsepomonaheng0@gmail.com</a>
+      <a href="tel:+266 62143330"><b>Click to call</b></a>
+    </div>
+  </div>
+  <div class="footer-bottom mono">
+    <span>© DESIGNER TSEPO MONAHENG +266 62143330</span>
+    <span>MONAHENG CHARITY FOUNDATION</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // Scroll-triggered reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 90);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Measurement cells: 3D flip-up reveal, staggered
+  const cellObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 80);
+        cellObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.measurements .cell').forEach(el => cellObserver.observe(el));
+
+  // Frame counter ticks up occasionally for ambient life
+  const frameNum = document.querySelector('.frame-num b');
+  if (frameNum) {
+    let n = 1;
+    setInterval(() => {
+      n = n < 24 ? n + 1 : 1;
+      frameNum.textContent = String(n).padStart(3, '0');
+    }, 3200);
+  }
+
+  // ---------- 3D tilt: hero portrait frame ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tiltFrame = document.getElementById('tiltFrame');
+  if (tiltFrame && !reduceMotion) {
+    tiltFrame.addEventListener('mousemove', (e) => {
+      const r = tiltFrame.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      tiltFrame.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(10px)`;
+    });
+    tiltFrame.addEventListener('mouseleave', () => {
+      tiltFrame.style.transform = 'rotateY(0) rotateX(0) translateZ(0)';
+    });
+  }
+
+  // ---------- Three.js decorative 3D object ----------
+  (function initHero3D(){
+    const mount = document.getElementById('hero-3d');
+    if (!mount || typeof THREE === 'undefined') return;
+
+    const size = mount.clientWidth || 240;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(size, size);
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0, 0, 5.2);
+
+    const key = new THREE.PointLight(0xffffff, 1.1);
+    key.position.set(3, 3, 4);
+    scene.add(key);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Glossy coral core sphere (studio flash bulb motif)
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(1.05, 48, 48),
+      new THREE.MeshPhongMaterial({ color: 0xff4d6d, shininess: 120, specular: 0xffffff })
+    );
+    group.add(core);
+
+    // Lime wireframe icosahedron shell (light-modifier rig)
+    const shell = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.9, 1),
+      new THREE.MeshBasicMaterial({ color: 0xdbff3c, wireframe: true, transparent: true, opacity: 0.85 })
+    );
+    group.add(shell);
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) - 0.5;
+      mouseY = (e.clientY / window.innerHeight) - 0.5;
+    });
+
+    function animate(){
+      requestAnimationFrame(animate);
+      if (!reduceMotion) {
+        group.rotation.y += 0.006;
+        group.rotation.x += 0.002;
+        group.rotation.y += mouseX * 0.01;
+        group.rotation.x += mouseY * 0.01;
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      const s = mount.clientWidth || 240;
+      renderer.setSize(s, s);
+      camera.aspect = 1;
+      camera.updateProjectionMatrix();
+    });
+  })();
+</script>
+
+</body>
+</html>
